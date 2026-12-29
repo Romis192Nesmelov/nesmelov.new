@@ -44,32 +44,34 @@
                                 ])
                             </div>
                         </div>
-                        <div class="panel panel-flat">
-                            <div class="panel-body">
-                                @include('admin.blocks._docs_buttons_contract_block',['task' => $data['bill']->task])
-                                @include('admin.blocks._docs_buttons_convention_block',['task' => $data['bill']->task])
+                        @if ((int)getSettings()['my_status'] != 2)
+                            <div class="panel panel-flat">
+                                <div class="panel-body">
+                                    @include('admin.blocks._docs_buttons_contract_block',['task' => $data['bill']->task])
+                                    @include('admin.blocks._docs_buttons_convention_block',['task' => $data['bill']->task])
 
-                                @if ($data['bill']->status <= 2)
-                                    @if ($data['bill']->act)
-                                        @include('admin.blocks._docs_button_block', ['text' => __('Print the custom act'), 'href' => 'saved_act?id='.$data['bill']->id])
-                                    @else
-                                        @include('admin.blocks._docs_button_block', ['text' => __('Print the act'), 'href' => 'act?id='.$data['bill']->id])
-                                        @include('admin.blocks._docs_button_block', ['text' => __('Print the act with ').((int)getSettings()['my_status'] ? __('with a seal') : __('with a sign.') ), 'href' => 'act?id='.$data['bill']->id.((int)getSettings()['my_status'] ? '&stamp=true' : '&signature=true')])
+                                    @if ($data['bill']->status <= 2)
+                                        @if ($data['bill']->act)
+                                            @include('admin.blocks._docs_button_block', ['text' => __('Print the custom act'), 'href' => 'saved_act?id='.$data['bill']->id])
+                                        @else
+                                            @include('admin.blocks._docs_button_block', ['text' => __('Print the act'), 'href' => 'act?id='.$data['bill']->id])
+                                            @include('admin.blocks._docs_button_block', ['text' => __('Print the act with ').((int)getSettings()['my_status'] ? __('with a seal') : __('with a sign.') ), 'href' => 'act?id='.$data['bill']->id.((int)getSettings()['my_status'] ? '&stamp=true' : '&signature=true')])
+                                        @endif
                                     @endif
-                                @endif
 
-                                @if ($data['bill']->bill)
-                                    @include('admin.blocks._docs_button_block', ['text' => __('Print the custom bill'), 'href' => 'saved_bill?id='.$data['bill']->id])
-                                @else
-                                    @include('admin.blocks._docs_button_block', ['text' => __('Print the bill'), 'href' => 'bill?id='.$data['bill']->id])
-                                    @include('admin.blocks._docs_button_block', ['text' => __('Print the bill with ').((int)getSettings()['my_status'] ? __('with a seal') : __('with a sign.')), 'href' => 'bill?id='.$data['bill']->id.((int)getSettings()['my_status'] ? '&stamp=true' : '&signature=true')])
-                                @endif
+                                    @if ($data['bill']->bill)
+                                        @include('admin.blocks._docs_button_block', ['text' => __('Print the custom bill'), 'href' => 'saved_bill?id='.$data['bill']->id])
+                                    @else
+                                        @include('admin.blocks._docs_button_block', ['text' => __('Print the bill'), 'href' => 'bill?id='.$data['bill']->id])
+                                        @include('admin.blocks._docs_button_block', ['text' => __('Print the bill with ').((int)getSettings()['my_status'] ? __('with a seal') : __('with a sign.')), 'href' => 'bill?id='.$data['bill']->id.((int)getSettings()['my_status'] ? '&stamp=true' : '&signature=true')])
+                                    @endif
 
-                                @if ($data['bill']->save_additional && $data['bill']->additional)
-                                    @include('admin.blocks._docs_button_block', ['text' => __('Print add.documents'), 'href' => 'saved_additional?id='.$data['bill']->id])
-                                @endif
+                                    @if ($data['bill']->save_additional && $data['bill']->additional)
+                                        @include('admin.blocks._docs_button_block', ['text' => __('Print add.documents'), 'href' => 'saved_additional?id='.$data['bill']->id])
+                                    @endif
+                                </div>
                             </div>
-                        </div>
+                        @endif
                     </div>
                 @endif
 
@@ -116,7 +118,7 @@
                             @include('admin.blocks._checkbox_block', ['label' => __('Send an email to all participants when the account is closed'), 'name' => 'send_email','checked' => (isset($data['bill']) ? $data['bill']->send_email : true)])
                         </div>
                     </div>
-                    @if (isset($data['bill']))
+                    @if (isset($data['bill']) && (int)getSettings()['my_status'] != 2)
                         @include('admin.blocks._custom_contract_fields_block',['task' => $data['bill']->task])
                         @include('admin.blocks._custom_convention_fields_block',['task' => $data['bill']->task])
 

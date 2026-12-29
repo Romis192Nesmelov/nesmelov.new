@@ -55,7 +55,7 @@
                         </div>
                     </div>
 
-                    @if (isset($data['customer']) && $data['customer']->ltd != 2)
+                    @if (isset($data['customer']) && $data['customer']->ltd != 2 && (int)getSettings()['my_status'] != 2)
                         <div class="panel panel-flat">
                             <div class="panel-body">
                                 @include('admin.blocks._docs_buttons_contract_block',['customer' => $data['customer']])
