@@ -32,7 +32,7 @@ class AdminController extends UserController
 
     public function settings(): View
     {
-        $this->breadcrumbs = ['settings' => 'Настройки'];
+        $this->breadcrumbs = ['settings' => __('Settings')];
         $this->data['settings'] = getSettings();
         $this->data['requisites'] = getRequisites();
         return $this->showView('settings');

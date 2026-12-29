@@ -29,7 +29,7 @@ class EditSettingsRequest extends FormRequest
             'tax' => 'required|integer|max:90',
             'tax1' => 'required|integer|max:90',
             'tax2' => 'required|integer|max:90',
-            'my_status' => 'required|integer|min:0|max:1',
+            'my_status' => 'required|integer|min:0|max:2',
             'my_percent' => 'required|integer|min:10|max:90',
             'address' => 'required|min:10|max:255',
             'tin' => 'required|size:12',

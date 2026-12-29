@@ -406,6 +406,8 @@ class UserController extends Controller
         } else {
             if (!isset($fields['owner_id']) && $fields['status'] < 6) $fields['owner_id'] = Auth::id();
             $fields['tax_type'] = (int)getSettings()['my_status'];
+            $fields['use_duty'] = checkUsingDuty(null);
+
             $task = Task::query()->create($fields);
             $task->load(['owner','user']);
             $this->updateStatistics($fields['status'], $task);
@@ -502,6 +504,8 @@ class UserController extends Controller
 
     public function editBill(EditBillRequest $request): RedirectResponse
     {
+        if ((int)getSettings()['my_status'] == 2) return redirect()->back();
+
         $fields = $request->validated();
         $fields = $this->convertTimeFields($fields, ['date']);
         $fields = $this->convertCheckFields($fields, ['send_email']);

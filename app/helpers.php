@@ -68,6 +68,11 @@ function getSettings(): array
     return (array)getSettingsXML()->settings;
 }
 
+function checkUsingDuty(Task|null $task): bool
+{
+    return ($task && $task->tax_type != 2) || (!$task && getSettings()['my_status'] != 2);
+}
+
 function getRequisites(): array
 {
     return (array)getSettingsXML()->requisites;

@@ -8,7 +8,7 @@
     <div class="panel panel-flat">
         <div class="panel-heading">
             <h3 class="panel-title pull-left">{{ $data['head'] }}</h3>
-            @if (count($data['tasks']))
+            @if (count($data['tasks']) && (int)getSettings()['my_status'] != 2)
                 @include('admin.blocks._add_button_block',['href' => 'bills/add', 'text' => __('Add a bill')])
             @endif
         </div>

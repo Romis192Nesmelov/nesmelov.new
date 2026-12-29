@@ -196,14 +196,22 @@ $(document).ready(function () {
     // Change my status in settings
     $('form input[name=my_status]').on('switchChange.bootstrapSwitch', function() {
         let ieBlock = $('.ie-block'),
-            seBlock = $('.se-block');
+            seBlock = $('.se-block'),
+            globalBlock = $('.global-block'),
+            value = parseInt($(this).val());
 
-        if ($(this).val() == 1) {
+        if (value === 1) {
             ieBlock.removeClass('hidden');
             seBlock.addClass('hidden');
+            globalBlock.removeClass('hidden');
+        } else if (value === 2) {
+            ieBlock.addClass('hidden');
+            seBlock.addClass('hidden');
+            globalBlock.addClass('hidden');
         } else {
             ieBlock.addClass('hidden');
             seBlock.removeClass('hidden');
+            globalBlock.removeClass('hidden');
         }
     });
 

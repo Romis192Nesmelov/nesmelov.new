@@ -94,12 +94,14 @@
                                     'values' => $data['statuses'],
                                     'activeValue' => isset($data['task']) ? $data['task']->status : 3,
                                 ])
-                                @include('admin.blocks._checkbox_block', [
-                                    'addClass' => 'hiding1 '.(isFakeTask($data) ? 'hidden' : ''),
-                                    'label' => __('Account for taxes'),
-                                    'name' => 'use_duty',
-                                    'checked' => isset($data['task']) ? $data['task']->use_duty : true
-                                ])
+                                @if (checkUsingDuty(isset($data['task']) ? $data['task'] : null))
+                                    @include('admin.blocks._checkbox_block', [
+                                        'addClass' => 'hiding1 '.(isFakeTask($data) ? 'hidden' : ''),
+                                        'label' => __('Account for taxes'),
+                                        'name' => 'use_duty',
+                                        'checked' => isset($data['task']) ? $data['task']->use_duty : true
+                                    ])
+                                @endif
                             </div>
                         </div>
                     @else

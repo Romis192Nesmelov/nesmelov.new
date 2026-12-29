@@ -19,6 +19,7 @@
                                     @include('admin.blocks._radio_button_block', [
                                         'name' => 'my_status',
                                         'values' => [
+                                            ['val' => 2, 'descript' => __('None')],
                                             ['val' => 1, 'descript' => __('IE')],
                                             ['val' => 0, 'descript' => __('Self-emp.')],
                                         ],
@@ -27,7 +28,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="ie-block {{ !(int)getSettings()['my_status'] ? 'hidden' : '' }}" >
+                        <div class="ie-block {{ !(int)getSettings()['my_status'] || (int)getSettings()['my_status'] == 2 ? 'hidden' : '' }}" >
                             <div class="col-lg-3 col-md-3 col-sm-12 col-xs-12">
                                 <div class="panel panel-flat">
                                     <div class="panel-body">
@@ -108,7 +109,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="panel panel-flat">
+                <div class="global-block panel panel-flat {{ (int)getSettings()['my_status'] == 2 ? 'hidden' : '' }}">
                     <div class="panel-heading">
                         <h4 class="panel-title">{{ __('Requisites') }}</h4>
                     </div>
@@ -131,7 +132,7 @@
                             'placeholder' => __('TIN of the company'),
                             'value' => $data['requisites']['tin']
                         ])
-                        <div class="ie-block {{ !(int)getSettings()['my_status'] ? 'hidden' : '' }}">
+                        <div class="ie-block {{ !(int)getSettings()['my_status'] || (int)getSettings()['my_status'] == 2 ? 'hidden' : '' }}">
                             @include('admin.blocks._input_block', [
                                 'addClass' => 'col-md-3 col-sm-6 col-xs-12',
                                 'label' => __('Bank'),
